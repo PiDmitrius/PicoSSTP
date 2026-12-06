@@ -1,0 +1,73 @@
+name: release
+
+# A tag vX.Y.Z on a commit of main builds the APK signed with the project key and publishes it as a release.
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # The signing key lives only in this environment, which admits only tags v*.
+    environment: release
+    permissions:
+      contents: write
+    env:
+      CERT_SHA256: 0e28a23c66d9bd68d543231d79ba81996ffb97a26fb1df0023a16d728872e62c
+    steps:
+      # Plain git instead of an action: no code from outside the repository runs next to the signing key.
+      - name: Check out the tag
+        run: |
+          git clone --quiet "https://github.com/$GITHUB_REPOSITORY.git" .
+          git checkout --quiet --detach "refs/tags/$GITHUB_REF_NAME^{commit}"
+
+      # A release is a commit on the first-parent line of main: a merge into main or its root.
+      - name: Check the tag
+        run: |
+          version=$(sed -n "s/^ *versionName '\(.*\)'$/\1/p" app/build.gradle)
+          echo "$GITHUB_REF_NAME" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+' || { echo "tag $GITHUB_REF_NAME is not vX.Y.Z"; exit 1; }
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "tag $GITHUB_REF_NAME, versionName $version"; exit 1; }
+          git rev-list --first-parent origin/main | grep -qx "$(git rev-parse HEAD)" \
+            || { echo "the tagged commit is not on the first-parent line of main"; exit 1; }
+          parents=$(git rev-list --parents -n 1 HEAD | wc -w)
+          [ "$parents" = 1 ] || [ "$parents" = 3 ] || { echo "the tagged commit is neither a merge nor the root"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          config="$RUNNER_TEMP/picosstp"
+          install -d -m 700 "$config"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$config/client.jks"
+          printf '%s\n' "$KEYSTORE_PASSWORD" > "$config/password"
+          echo "PICOSSTP_CONFIG=$config" >> "$GITHUB_ENV"
+
+      - run: sh build.sh
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/picosstp"
+
+      - name: Check the signing certificate
+        run: |
+          signer=$(docker run --rm -v "$PWD/out:/out:ro" picosstp-build \
+            /opt/android-sdk/build-tools/35.0.0/apksigner verify --print-certs /out/apk/release/app-release.apk \
+            | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          test "$signer" = "$CERT_SHA256" || { echo "signed by $signer"; exit 1; }
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release
+          apk="PicoSSTP-$VERSION.apk"
+          cp out/apk/release/app-release.apk "release/$apk"
+          (cd release && sha256sum "$apk" > "$apk.sha256")
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" "release/$apk" "release/$apk.sha256" --verify-tag \
+            --title "PicoSSTP $VERSION" --notes "SHA-256: \`$(cut -d' ' -f1 "release/$apk.sha256")\`"

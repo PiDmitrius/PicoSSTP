@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">PicoSSTP</string>
+    <string name="add_profile">Add profile</string>
+    <string name="profile_menu">Profile actions</string>
+    <string name="empty">No profiles yet. Tap + to add a server.</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="delete_title">Delete profile?</string>
+    <string name="delete_message">%1$s will be deleted with its password and confirmed certificate.</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="new_profile">New profile</string>
+    <string name="name">Name</string>
+    <string name="address">Server address</string>
+    <string name="port">Port</string>
+    <string name="user">Login</string>
+    <string name="password">Password</string>
+    <string name="certificate_pending">The server certificate is confirmed on the first connection.</string>
+    <string name="certificate_saved">Confirmed server certificate, SHA-256:\n%1$s</string>
+    <string name="state_off">Disconnected</string>
+    <string name="state_connecting">Connecting…</string>
+    <string name="state_connected">Connected</string>
+    <string name="state_waiting">Waiting for network</string>
+    <string name="state_retrying">Retrying</string>
+    <string name="state_error">Connection error</string>
+    <string name="state_trust">Confirm the certificate</string>
+    <string name="state_more" translatable="false">%1$s ›</string>
+    <string name="wait_no_network">No network is available. The connection starts when one appears.</string>
+    <string name="wait_sign_in">The network requires sign-in. Sign in, and the connection starts.</string>
+    <string name="reason_server_identity">The server did not prove that it knows the password. Waiting for another network.</string>
+    <string name="retry_in">Next attempt in %1$d s.</string>
+    <string name="connected_note">VPN address %1$s.</string>
+    <string name="reason_incomplete">Fill in the address, port, login and password.</string>
+    <string name="reason_permission">VPN permission was not granted.</string>
+    <string name="reason_revoked">VPN permission was revoked or another VPN was turned on.</string>
+    <string name="reason_saved_password">The saved password cannot be read. Enter it again.</string>
+    <string name="reason_keystore">This device cannot protect the password.</string>
+    <string name="reason_credentials">The server rejected the login or password.</string>
+    <string name="reason_certificate_new">First connection to this server.</string>
+    <string name="reason_certificate_changed">The server certificate has changed.</string>
+    <string name="reason_unreachable">The server cannot be reached.</string>
+    <string name="reason_lost">The connection was interrupted.</string>
+    <string name="reason_closed">The server ended the connection.</string>
+    <string name="technical">Technical details</string>
+    <string name="technical_server">Server: %1$s</string>
+    <string name="copy_diagnostics">Copy diagnostics</string>
+    <string name="diagnostics_copied">Diagnostics copied</string>
+    <string name="trust_first_title">First connection</string>
+    <string name="trust_changed_title">Server certificate changed</string>
+    <string name="trust_first_text">Compare the server certificate fingerprint with the one on the server before connecting.</string>
+    <string name="trust_changed_text">It differs from the certificate confirmed earlier. Connect only if you know the server certificate was replaced: otherwise someone may be intercepting the connection.</string>
+    <string name="sha256" translatable="false">SHA-256</string>
+    <string name="trust_note">After confirmation the certificate is saved for this profile.</string>
+    <string name="trust_accept">Trust and connect</string>
+    <string name="channel">VPN status</string>
+</resources>

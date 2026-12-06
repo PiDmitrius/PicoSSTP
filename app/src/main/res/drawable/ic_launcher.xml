@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="@color/logo"
+        android:pathData="M16,2L28,6V16Q28,24 16,30Q4,24 4,16V6Z" />
+    <!-- Tunnel: dots of radius 3 at (10,16) and (22,16) joined by a bar from y 15 to 17, as one outline. -->
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M12.828,15H19.172A3,3 0,1 1,19.172 17H12.828A3,3 0,1 1,12.828 15Z" />
+</vector>

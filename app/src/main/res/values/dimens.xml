@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4 dp grid: 4 within a pair, 8 between close lines, 12 inside small containers, 16 between groups. -->
+    <dimen name="pair">4dp</dimen>
+    <dimen name="close">8dp</dimen>
+    <dimen name="inner">12dp</dimen>
+    <dimen name="space">16dp</dimen>
+    <dimen name="radius">8dp</dimen>
+    <dimen name="line">1dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="touch">48dp</dimen>
+</resources>

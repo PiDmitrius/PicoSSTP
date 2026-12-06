@@ -1,0 +1,37 @@
+name: build
+
+# Every branch and pull request, with a throwaway signing key; releases are built by release.yml.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test build inputs
+        run: |
+          config="$RUNNER_TEMP/picosstp"
+          mkdir -p "$config"
+          head -c 24 /dev/urandom | base64 > "$config/password"
+          docker build -q -t picosstp-build docker
+          docker run --rm --user "$(id -u):$(id -g)" -v "$config:/signing" picosstp-build sh -c \
+            'keytool -genkeypair -keystore /signing/client.jks -storepass:file /signing/password \
+              -alias client -keyalg RSA -keysize 3072 -validity 3650 -dname CN=PicoSSTP-test'
+          echo "PICOSSTP_CONFIG=$config" >> "$GITHUB_ENV"
+
+      - run: sh build.sh
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: picosstp-test-build
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

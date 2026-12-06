@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sheet"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space"
+    android:paddingTop="@dimen/close"
+    android:paddingEnd="@dimen/space"
+    android:paddingBottom="@dimen/space">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/space"
+        android:background="@drawable/handle" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/sheet_title"
+                style="@style/Title"
+                android:layout_width="match_parent" />
+
+            <TextView
+                android:id="@+id/sheet_profile"
+                style="@style/Body"
+                android:layout_marginTop="@dimen/close"
+                android:textColor="@color/brand_text"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/sheet_reason"
+                style="@style/Body"
+                android:layout_marginTop="@dimen/space" />
+
+            <TextView
+                android:id="@+id/sheet_note"
+                style="@style/Note"
+                android:layout_marginTop="@dimen/close" />
+
+            <LinearLayout
+                android:id="@+id/technical_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space"
+                android:background="@drawable/code_box"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/technical_toggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/button_text"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/touch"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/inner"
+                    android:paddingEnd="@dimen/inner">
+
+                    <TextView
+                        style="@style/Body"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/technical"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:id="@+id/technical_arrow"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_expand"
+                        android:tint="@color/text_secondary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/technical"
+                    style="@style/Body"
+                    android:fontFamily="monospace"
+                    android:paddingStart="@dimen/inner"
+                    android:paddingEnd="@dimen/inner"
+                    android:paddingBottom="@dimen/inner"
+                    android:textIsSelectable="true"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/sheet_close"
+        style="@style/PrimaryButton"
+        android:layout_marginTop="@dimen/space"
+        android:text="@string/close" />
+
+    <Button
+        android:id="@+id/copy_diagnostics"
+        style="@style/TextButton"
+        android:layout_marginTop="@dimen/pair"
+        android:text="@string/copy_diagnostics" />
+</LinearLayout>

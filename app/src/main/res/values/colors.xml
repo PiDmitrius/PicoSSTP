@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light palette; values-night holds the dark counterpart. -->
+<resources>
+    <color name="bg">#f6f8fa</color>
+    <color name="surface">#ffffff</color>
+    <color name="border">#d0d7de</color>
+    <color name="switch_off">#c3cbd4</color>
+    <color name="text">#24292e</color>
+    <color name="text_secondary">#6a737d</color>
+    <color name="logo">#012B6E</color>
+    <color name="brand">#012B6E</color>
+    <color name="brand_text">#012B6E</color>
+    <color name="on_brand">#ffffff</color>
+    <color name="progress">#3a5a8c</color>
+    <color name="success">#1a7f37</color>
+    <color name="warning">#9a6700</color>
+    <color name="error">#d73a49</color>
+    <color name="highlight">#1a012b6e</color>
+    <item name="dim" format="float" type="dimen">0.40</item>
+</resources>

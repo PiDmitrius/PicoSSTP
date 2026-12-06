@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/pair"
+        android:paddingEnd="@dimen/pair">
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/IconButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back"
+            android:tint="@color/text" />
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pair"
+            android:layout_marginEnd="@dimen/close"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/done"
+            style="@style/TextButton"
+            android:layout_width="wrap_content"
+            android:text="@string/done" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space"
+            android:paddingTop="@dimen/pair"
+            android:paddingEnd="@dimen/space"
+            android:paddingBottom="@dimen/space">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/card"
+                android:orientation="vertical"
+                android:padding="@dimen/space">
+
+                <TextView
+                    style="@style/FieldLabel"
+                    android:labelFor="@+id/name"
+                    android:text="@string/name" />
+
+                <EditText
+                    android:id="@+id/name"
+                    style="@style/Field"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences" />
+
+                <TextView
+                    style="@style/FieldLabel"
+                    android:layout_marginTop="@dimen/inner"
+                    android:labelFor="@+id/address"
+                    android:text="@string/address" />
+
+                <EditText
+                    android:id="@+id/address"
+                    style="@style/Field"
+                    android:autofillHints="url"
+                    android:fontFamily="monospace"
+                    android:inputType="textUri" />
+
+                <TextView
+                    style="@style/FieldLabel"
+                    android:layout_marginTop="@dimen/inner"
+                    android:labelFor="@+id/port"
+                    android:text="@string/port" />
+
+                <EditText
+                    android:id="@+id/port"
+                    style="@style/Field"
+                    android:fontFamily="monospace"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="5" />
+
+                <TextView
+                    style="@style/FieldLabel"
+                    android:layout_marginTop="@dimen/inner"
+                    android:labelFor="@+id/user"
+                    android:text="@string/user" />
+
+                <EditText
+                    android:id="@+id/user"
+                    style="@style/Field"
+                    android:autofillHints="username"
+                    android:fontFamily="monospace"
+                    android:inputType="text" />
+
+                <TextView
+                    style="@style/FieldLabel"
+                    android:layout_marginTop="@dimen/inner"
+                    android:labelFor="@+id/password"
+                    android:text="@string/password" />
+
+                <EditText
+                    android:id="@+id/password"
+                    style="@style/Field"
+                    android:autofillHints="password"
+                    android:inputType="textPassword"
+                    android:saveEnabled="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/certificate"
+                style="@style/Note"
+                android:layout_marginTop="@dimen/inner"
+                android:paddingStart="@dimen/space"
+                android:paddingEnd="@dimen/space" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

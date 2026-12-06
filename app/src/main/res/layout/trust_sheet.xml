@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sheet"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space"
+    android:paddingTop="@dimen/close"
+    android:paddingEnd="@dimen/space"
+    android:paddingBottom="@dimen/close">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/space"
+        android:background="@drawable/handle" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/trust_title"
+                style="@style/Title"
+                android:layout_width="match_parent" />
+
+            <TextView
+                android:id="@+id/trust_profile"
+                style="@style/Body"
+                android:layout_marginTop="@dimen/close"
+                android:textColor="@color/brand_text"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/trust_endpoint"
+                style="@style/Body"
+                android:layout_marginTop="@dimen/pair"
+                android:fontFamily="monospace"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/trust_text"
+                style="@style/Body"
+                android:layout_marginTop="@dimen/space" />
+
+            <TextView
+                style="@style/Caption"
+                android:layout_marginTop="@dimen/space"
+                android:text="@string/sha256" />
+
+            <TextView
+                android:id="@+id/trust_fingerprint"
+                style="@style/Code"
+                android:layout_marginTop="@dimen/pair" />
+
+            <TextView
+                style="@style/Note"
+                android:layout_marginTop="@dimen/close"
+                android:text="@string/trust_note" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/trust_accept"
+        style="@style/PrimaryButton"
+        android:layout_marginTop="@dimen/space"
+        android:text="@string/trust_accept" />
+
+    <Button
+        android:id="@+id/trust_cancel"
+        style="@style/TextButton"
+        android:layout_marginTop="@dimen/pair"
+        android:text="@string/cancel" />
+</LinearLayout>
